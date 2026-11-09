@@ -1,1 +1,0 @@
-# GK911-Al-Kamal-Yassin
