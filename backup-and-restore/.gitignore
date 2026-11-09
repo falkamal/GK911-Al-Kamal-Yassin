@@ -1,1 +1,10 @@
 
+.env
+
+backup/
+
+*.zip
+*.dump
+*.tar
+*.tar.gz
+

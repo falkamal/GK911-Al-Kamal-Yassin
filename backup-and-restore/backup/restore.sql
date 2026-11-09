@@ -24,7 +24,7 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
-DROP DATABASE venlab;
+DROP DATABASE IF EXISTS venlab;
 --
 -- Name: venlab; Type: DATABASE; Schema: -; Owner: postgres
 --
@@ -768,3 +768,4 @@ GRANT ALL ON SCHEMA public TO PUBLIC;
 -- PostgreSQL database dump complete
 --
 
+Select-String -Path .\backup\restore.sql -Pattern '\$\$PATH\$\$'
