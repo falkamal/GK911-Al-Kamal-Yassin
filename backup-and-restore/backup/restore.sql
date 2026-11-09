@@ -1,7 +1,7 @@
 --
 -- NOTE:
 --
--- File paths need to be edited. Search for $$PATH$$ and
+-- File paths need to be edited. Search for /backup and
 -- replace it with the path to the directory containing
 -- the extracted data files.
 --
@@ -554,7 +554,7 @@ ALTER TABLE ONLY venlab.log ALTER COLUMN log_id SET DEFAULT nextval('venlab.log_
 
 COPY backup.analysis (a_id, s_id, s_stamp, pol, nat, kal, an, dry, date_in, date_out, weight_mea, weight_nrm, weight_cur, weight_dif, density, a_flags, lane, comment, date_exported) FROM stdin;
 \.
-COPY backup.analysis (a_id, s_id, s_stamp, pol, nat, kal, an, dry, date_in, date_out, weight_mea, weight_nrm, weight_cur, weight_dif, density, a_flags, lane, comment, date_exported) FROM '$$PATH$$/2207.dat';
+COPY backup.analysis (a_id, s_id, s_stamp, pol, nat, kal, an, dry, date_in, date_out, weight_mea, weight_nrm, weight_cur, weight_dif, density, a_flags, lane, comment, date_exported) FROM '/backup/2207.dat';
 
 --
 -- Data for Name: sample; Type: TABLE DATA; Schema: backup; Owner: postgres
@@ -562,7 +562,7 @@ COPY backup.analysis (a_id, s_id, s_stamp, pol, nat, kal, an, dry, date_in, date
 
 COPY backup.sample (s_id, s_stamp, name, weight_net, weight_bru, weight_tar, quantity, distance, date_crumbled, s_flags, lane, comment, date_exported) FROM stdin;
 \.
-COPY backup.sample (s_id, s_stamp, name, weight_net, weight_bru, weight_tar, quantity, distance, date_crumbled, s_flags, lane, comment, date_exported) FROM '$$PATH$$/2208.dat';
+COPY backup.sample (s_id, s_stamp, name, weight_net, weight_bru, weight_tar, quantity, distance, date_crumbled, s_flags, lane, comment, date_exported) FROM '/backup/2208.dat';
 
 --
 -- Data for Name: analysis; Type: TABLE DATA; Schema: venlab; Owner: postgres
@@ -570,7 +570,7 @@ COPY backup.sample (s_id, s_stamp, name, weight_net, weight_bru, weight_tar, qua
 
 COPY venlab.analysis (a_id, s_id, s_stamp, pol, nat, kal, an, glu, dry, date_in, date_out, weight_mea, weight_nrm, weight_cur, weight_dif, density, a_flags, lane, comment, date_exported) FROM stdin;
 \.
-COPY venlab.analysis (a_id, s_id, s_stamp, pol, nat, kal, an, glu, dry, date_in, date_out, weight_mea, weight_nrm, weight_cur, weight_dif, density, a_flags, lane, comment, date_exported) FROM '$$PATH$$/2209.dat';
+COPY venlab.analysis (a_id, s_id, s_stamp, pol, nat, kal, an, glu, dry, date_in, date_out, weight_mea, weight_nrm, weight_cur, weight_dif, density, a_flags, lane, comment, date_exported) FROM '/backup/2209.dat';
 
 --
 -- Data for Name: box; Type: TABLE DATA; Schema: venlab; Owner: postgres
@@ -578,7 +578,7 @@ COPY venlab.analysis (a_id, s_id, s_stamp, pol, nat, kal, an, glu, dry, date_in,
 
 COPY venlab.box (b_id, name, num_max, type, comment, date_exported) FROM stdin;
 \.
-COPY venlab.box (b_id, name, num_max, type, comment, date_exported) FROM '$$PATH$$/2211.dat';
+COPY venlab.box (b_id, name, num_max, type, comment, date_exported) FROM '/backup/2211.dat';
 
 --
 -- Data for Name: boxpos; Type: TABLE DATA; Schema: venlab; Owner: postgres
@@ -586,7 +586,7 @@ COPY venlab.box (b_id, name, num_max, type, comment, date_exported) FROM '$$PATH
 
 COPY venlab.boxpos (b_id, bpos_id, s_id, s_stamp, date_exported) FROM stdin;
 \.
-COPY venlab.boxpos (b_id, bpos_id, s_id, s_stamp, date_exported) FROM '$$PATH$$/2212.dat';
+COPY venlab.boxpos (b_id, bpos_id, s_id, s_stamp, date_exported) FROM '/backup/2212.dat';
 
 --
 -- Data for Name: log; Type: TABLE DATA; Schema: venlab; Owner: postgres
@@ -594,7 +594,7 @@ COPY venlab.boxpos (b_id, bpos_id, s_id, s_stamp, date_exported) FROM '$$PATH$$/
 
 COPY venlab.log (log_id, date_created, level, info, s_id, s_stamp, a_id, date_exported) FROM stdin;
 \.
-COPY venlab.log (log_id, date_created, level, info, s_id, s_stamp, a_id, date_exported) FROM '$$PATH$$/2213.dat';
+COPY venlab.log (log_id, date_created, level, info, s_id, s_stamp, a_id, date_exported) FROM '/backup/2213.dat';
 
 --
 -- Data for Name: sample; Type: TABLE DATA; Schema: venlab; Owner: postgres
@@ -602,7 +602,7 @@ COPY venlab.log (log_id, date_created, level, info, s_id, s_stamp, a_id, date_ex
 
 COPY venlab.sample (s_id, s_stamp, name, weight_net, weight_bru, weight_tar, quantity, distance, date_crumbled, s_flags, lane, comment, date_exported) FROM stdin;
 \.
-COPY venlab.sample (s_id, s_stamp, name, weight_net, weight_bru, weight_tar, quantity, distance, date_crumbled, s_flags, lane, comment, date_exported) FROM '$$PATH$$/2215.dat';
+COPY venlab.sample (s_id, s_stamp, name, weight_net, weight_bru, weight_tar, quantity, distance, date_crumbled, s_flags, lane, comment, date_exported) FROM '/backup/2215.dat';
 
 --
 -- Data for Name: threshold; Type: TABLE DATA; Schema: venlab; Owner: postgres
@@ -610,7 +610,7 @@ COPY venlab.sample (s_id, s_stamp, name, weight_net, weight_bru, weight_tar, qua
 
 COPY venlab.threshold (th_id, value_min, value_max, date_changed) FROM stdin;
 \.
-COPY venlab.threshold (th_id, value_min, value_max, date_changed) FROM '$$PATH$$/2216.dat';
+COPY venlab.threshold (th_id, value_min, value_max, date_changed) FROM '/backup/2216.dat';
 
 --
 -- Name: analysis_a_id_seq; Type: SEQUENCE SET; Schema: venlab; Owner: postgres
