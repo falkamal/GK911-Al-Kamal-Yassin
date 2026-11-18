@@ -50,4 +50,63 @@ docker compose exec -T db psql -v ON_ERROR_STOP=1 -U admin -d backupdb -f /backu
 
 Die Option `-v ON_ERROR_STOP=1` sorgt dafür, dass die Ausführung bei einem SQL-Fehler abgebrochen wird.
 
-# 
+# 5.Datenbank überprüfen
+
+Nach erfolgreichem Restore kann eine Verbindung zur Datenbank hergestellt werden:
+
+```
+docker compose exec db psql -U admin -d venlab
+```
+
+Innerhalb der PostgreSQL-Shell können folgende SQL-Kommandos verwendet werden:
+
+| Kommando                              | Beschreibung                             |
+| ------------------------------------- | ---------------------------------------- |
+| `\l`                                  | Alle Datenbanken anzeigen                |
+| `\dn`                                 | Alle Schemas anzeigen                    |
+| `\dt venlab.*`                        | Tabellen des Schemas venlab anzeigen     |
+| `\dv venlab.*`                        | Views anzeigen                           |
+| `\df venlab.*`                        | Funktionen anzeigen                      |
+| `\d+ venlab.sample`                   | Struktur einer Tabelle anzeigen          |
+| `SELECT COUNT(*) FROM venlab.sample;` | Anzahl der Datensätze in sample anzeigen |
+| `\q`                                  | PostgreSQL-Shell verlassen               |
+
+## 6. Container verwalten
+
+| Kommando                      | Beschreibung                                 |
+| ----------------------------- | -------------------------------------------- |
+| `docker compose up -d`        | Container im Hintergrund starten             |
+| `docker compose ps`           | Status der Container anzeigen                |
+| `docker compose logs db`      | Datenbank-Logs anzeigen                      |
+| `docker compose logs -f db`   | Datenbank-Logs live verfolgen                |
+| `docker compose exec db bash` | Shell im Datenbankcontainer öffnen           |
+| `docker compose down`         | Container und Netzwerk stoppen und entfernen |
+| `docker compose down -v`      | Zusätzlich die persistenten Volumes löschen  |
+
+**Achtung:** `docker compose down -v` löscht auch die gespeicherten PostgreSQL-Daten. Daher nur verwenden, wenn die Datenbank bewusst zurückgesetzt werden soll.
+
+## 7. Verwendete Kommandos und Dokumentationen
+
+- [Docker Compose – CLI Reference](https://docs.docker.com/reference/cli/docker/compose/) – Übersicht der Docker-Compose-Kommandos.
+
+- [docker compose up](https://docs.docker.com/reference/cli/docker/compose/up/) – Container erstellen und starten.
+
+- [docker compose exec](https://docs.docker.com/reference/cli/docker/compose/exec/) – Kommandos innerhalb eines Containers ausführen.
+
+- [docker compose logs](https://docs.docker.com/reference/cli/docker/compose/logs/) – Container-Logs anzeigen.
+
+- [docker compose down](https://docs.docker.com/reference/cli/docker/compose/down/) – Container und Netzwerke entfernen.
+
+- [PostgreSQL – psql](https://www.postgresql.org/docs/current/app-psql.html) – Dokumentation des PostgreSQL-Kommandozeilenwerkzeugs.
+
+- [PostgreSQL – SQL Commands](https://www.postgresql.org/docs/current/sql-commands.html) – Übersicht der PostgreSQL-SQL-Kommandos.
+
+## 8. Verwendete Technologien
+
+- Docker und Docker Compose
+
+- PostgreSQL 17
+
+- PowerShell
+
+- SQL / psql
