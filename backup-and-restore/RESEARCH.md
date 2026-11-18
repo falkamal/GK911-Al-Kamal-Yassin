@@ -1,91 +1,97 @@
-# Research
+# Datenbankanalyse – Backup and Restore
 
-# Datenbankanalyse venlab
+## 1. Allgemeine Datenbankinformationen
 
-- Wie heißt die Datenbank?
+Die wiederhergestellte Datenbank heißt `venlab`.
 
-- Welche Schemas werden erstellt?
+Für die Wiederherstellung wurde PostgreSQL 17 verwendet. Die ursprüngliche Datenbank wurde laut SQL-Dump mit PostgreSQL 9.6.9 erstellt. Der Dump wurde mit `pg_dump` Version 17.11 erzeugt.
 
-- Welche Tabellen existieren?
+Die Datenbank wurde mithilfe von Docker Compose gestartet und anschließend über Adminer untersucht.
 
-- Werden Funktionen oder Prozeduren angelegt?
+## 2. Datenbankschemas
 
-- Werden Daten mit `INSERT` oder `COPY` importiert?
+Die Datenbank enthält folgende sechs Schemas:
 
-- Werden externe Erweiterungen benötigt?
+| Schema               | Beschreibung                                                             |
+| -------------------- | ------------------------------------------------------------------------ |
+| `public`             | Standard-Schema von PostgreSQL                                           |
+| `venlab`             | Enthält die eigentlichen Anwendungstabellen und eine View                |
+| `backup`             | Enthält zusätzliche Sicherungstabellen                                   |
+| `information_schema` | Enthält Informationen über die Datenbankstruktur                         |
+| `pg_catalog`         | Enthält interne PostgreSQL-Systeminformationen                           |
+| `pg_toast`           | Wird intern von PostgreSQL zur Speicherung größerer Datenwerte verwendet |
 
-- Sind Benutzer oder Rollen definiert?
+Für die Analyse sind hauptsächlich die Schemas `venlab` und `backup` relevant.
 
-## 1. Allgemeine Informationen
+## 3. Tabellen und Views
 
-Die Datenbank `venlab` wurde ursprünglich mit PostgreSQL 9.6.9 erstellt und mit pg_dump 17.11 exportiert. 
+In der Datenbank wurden insgesamt acht Tabellen und eine View identifiziert.
 
-Sie besteht aus drei Schemas: `venlab`, `backup` und `public`. Das Anwendungsschema `venlab` enthält sechs Tabellen, eine View, zwei Sequenzen und 13 Funktionen.
+### 3.1 Tabellen im Schema venlab
 
-## 2. Schemas und Tabellen
+| Tabelle / View  | Beschreibung                                                   |
+| --------------- | -------------------------------------------------------------- |
+| `analysis`      | Speichert Analyseinformationen                                 |
+| `box`           | Enthält Informationen über Boxen                               |
+| `boxpos`        | Speichert Positionen von Boxen                                 |
+| `log`           | Enthält Protokoll- bzw. Logeinträge                            |
+| `sample`        | Speichert Informationen über Samples                           |
+| `threshold`     | Enthält Grenzwerte                                             |
+| `sample_boxpos` | View zur Darstellung von Sample- und Boxpositionsinformationen |
 
-Das Schema `venlab` enthält die eigentlichen Anwendungsdaten. Dazu gehören:
+### 3.2 Tabellen im Schema backup
 
-- **sample:** Speichert Proben mit ID, Zeitstempel, Gewichten und weiteren Informationen.
+| Tabelle    | Beschreibung                    |
+| ---------- | ------------------------------- |
+| `analysis` | Gesicherte Analyseinformationen |
+| `sample`   | Gesicherte Sampleinformationen  |
 
-- **analysis:** Enthält Messwerte und Analyseergebnisse zu den Proben.
+Die Tabellen im Schema `backup` sind zusätzliche Sicherungstabellen und von den Anwendungstabellen im Schema `venlab` zu unterscheiden.
 
-- **box:** Verwaltet Boxen mit Kapazität und Typ.
+## 4. Datensatzanzahl
 
-- **boxpos:** Ordnet Proben bestimmten Boxpositionen zu.
+Aus den COPY-Anweisungen des SQL-Dumps ergeben sich folgende Datensatzanzahlen:
 
-- **log:** Speichert Protokolleinträge zu Proben und Analysen.
+| Tabelle            | Datensätze |
+| ------------------ | ---------- |
+| `venlab.analysis`  | 1.340      |
+| `venlab.box`       | 61         |
+| `venlab.boxpos`    | 2.008      |
+| `venlab.log`       | 9.819      |
+| `venlab.sample`    | 688        |
+| `venlab.threshold` | 11         |
+| `backup.analysis`  | 836        |
+| `backup.sample`    | 476        |
 
-- **threshold:** Verwaltet minimale und maximale Grenzwerte.
+Die Datensatzanzahlen von `venlab.analysis` und `venlab.sample` wurden zusätzlich direkt mit SQL-Abfragen überprüft.
 
-Das Schema `backup` enthält zusätzliche Tabellen für `sample` und `analysis`, die sich teilweise in ihren Attributen von den Anwendungstabellen unterscheiden. Das Schema `public` ist das standardmäßige PostgreSQL-Schema und enthält keine eigenen Tabellen aus dem Backup.
+## 5. Spalten und Datentypen
 
-## 3. Relationen
+Die Spalten wurden mithilfe von `information_schema.columns` untersucht. Dabei wurden die Spaltennamen, Datentypen, NULL-Eigenschaften und Standardwerte ermittelt.
 
-Die Datenbank besitzt fünf Fremdschlüsselbeziehungen:
+### 5.1 Tabelle analysis
 
-- Eine Probe kann mehrere Analysen besitzen.
+| Spalte          | Datentyp                    | NULL erlaubt |
+| --------------- | --------------------------- | ------------ |
+| `a_id`          | bigint                      | Nein         |
+| `s_id`          | character varying           | Ja           |
+| `s_stamp`       | timestamp with time zone    | Ja           |
+| `pol`           | numeric                     | Ja           |
+| `nat`           | numeric                     | Ja           |
+| `kal`           | numeric                     | Ja           |
+| `an`            | numeric                     | Ja           |
+| `glu`           | numeric                     | Ja           |
+| `dry`           | numeric                     | Ja           |
+| `date_in`       | timestamp without time zone | Ja           |
+| `date_out`      | timestamp without time zone | Ja           |
+| `weight_mea`    | numeric                     | Ja           |
+| `weight_nrm`    | numeric                     | Ja           |
+| `weight_cur`    | numeric                     | Ja           |
+| `weight_dif`    | numeric                     | Ja           |
+| `density`       | numeric                     | Ja           |
+| `a_flags`       | character varying           | Ja           |
+| `lane`          | integer                     | Ja           |
+| `comment`       | character varying           | Ja           |
+| `date_exported` | timestamp without time zone | Ja           |
 
-- Eine Probe kann mehreren Boxpositionen zugeordnet sein.
-
-- Eine Box kann mehrere Positionen enthalten.
-
-- Eine Analyse kann mehrere Logeinträge besitzen.
-
-- Eine Probe kann mehrere Logeinträge besitzen.
-
-Die Tabelle `sample` bildet dabei den zentralen Bestandteil des Datenbankmodells. Die Fremdschlüssel gewährleisten die referenzielle Integrität.
-
-## 4. Funktionen
-
-Insgesamt enthält die Datenbank 13 Funktionen:
-
-- Fünf Funktionen finden geänderte Datensätze anhand des Zeitstempels `2000-01-01 00:00:00`.
-
-- Fünf Funktionen ermitteln noch nicht exportierte Datensätze anhand von `date_exported IS NULL`.
-
-- Eine Funktion findet unplausible Analysen, bei denen der Eingangszeitpunkt fehlt, aber ein Ausgangszeitpunkt vorhanden ist.
-
-- Zwei Varianten von `get_box_positions()` ermitteln die Boxposition einer Probe.
-
-Die Funktionen unterstützen somit insbesondere die Erkennung geänderter, nicht exportierter und unplausibler Datensätze.
-
-## 5. Weitere Datenbankobjekte
-
-Die View `sample_boxpos` zeigt Proben zusammen mit ihren berechneten Boxpositionen an.
-
-Zwei Sequenzen erzeugen automatisch IDs für Analysen und Logeinträge.
-
-Zusätzlich existieren sechs B-Tree-Indizes, die bestimmte Datenbankabfragen beschleunigen.
-
-## 6. Trigger und Prozeduren
-
-Im Backup wurden keine Trigger oder Prozeduren gefunden. Stattdessen wird die Datenbanklogik über gespeicherte Funktionen umgesetzt.
-
-## 7. Erkenntnisse
-
-Die Datenbank dient zur Verwaltung von Proben, deren Analyseergebnissen und ihrer Zuordnung zu Boxen. Ergänzend werden Logeinträge und Grenzwerte gespeichert.
-
-Die Funktionen deuten auf einen Export- und Synchronisationsprozess hin, bei dem Änderungen und noch nicht exportierte Datensätze erkannt werden.
-
-Für die Wiederherstellung müssen neben `restore.sql` auch die zugehörigen externen `.dat`-Dateien eingebunden werden, da diese die eigentlichen Datensätze enthalten.
+### 
